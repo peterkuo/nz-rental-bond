@@ -45,3 +45,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nz-rental-bond
 ## 已知限制與下一步
 - 工作日計算採週一至週五（Mon–Fri），紐西蘭各區法定／地區週年假（Regional Anniversary Days）須由使用者依當地假日自行加計。
 - 轉正（移除 `Beta` 標記）前須完成 5 角色黑盒假人驗貨（Persona QA）與實機 Safari / Chrome 安裝測試。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T00:36:56.035Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/nz-rental-bond（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/nz-rental-bond/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs nz-rental-bond --sync --queue` 投遞至 `webApps` 待合批收錄。
