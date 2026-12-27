@@ -5,7 +5,7 @@
 - **Slug / 預定 Repo**：`nz-rental-bond` / `peterkuo/nz-rental-bond`
 - **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，ISO 3166-1 alpha-2 地區代碼：**`NZ`**（公開清單 `webApps` 標記 `data-region="NZ"`）。
 - **語系政策**：產品內文 UI 支援 `[en]`（其餘語系自動回退 `en`）；`tools/directory-names.json` 已填齊全部 18 語系簡短名稱並附紐西蘭／NZ 標示。
-- **目前版本**：`v001 · Beta`（`version.js` 為 `v001`，頁首低調純文字顯示 `v001 · Beta by TaiOne`）。
+- **目前版本**：`v002 · Beta`（`version.js` 為 `v002`，頁首低調純文字顯示 `v002 · Beta by TaiOne`）。
 
 ## 預覽編號與離線單檔
 - 執行 `node tools/icons.mjs` 產生 PNG 圖示、`node tools/prepare-preview.mjs` 確認 `v001` 並建置 `offline.html`。
@@ -53,3 +53,8 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nz-rental-bond
 - **正式網址**：https://peterkuo.github.io/nz-rental-bond/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs nz-rental-bond --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## Wave 3 底線修繕紀錄（2026-12-27，`v002 · Beta`）
+- `style.css` 補齊全域 `[hidden] { display: none !important }`（R105/R143）與 `#toast:not(:popover-open):not(.show) { display: none }`（R098/R154）。
+- 將 `locales.js` 中 18 處貨幣符號＋佔位符（`${total}`/`${bond}`/`${adv}`/`${delta}`/`${topup}`/`${rent}`/`${maxBond}` 等）統一改為 `{token}`，並於 `app.js` 改傳 `formatNZD()`（消除 `placeholder-syntax-mismatch` error 與混合語法 warn，R149）。
+- 驗證：`node --test tools/verify.mjs` 20/20 PASS、`stability-lint` 0 error / 6 warn、`stability-smoke` 8/8 gates PASS。

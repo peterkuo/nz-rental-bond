@@ -23,11 +23,11 @@ const messages = {
     "maxGeneralBond": "General bond cap (4 wks)",
     "maxPetBond": "Pet bond cap (2 wks)",
     "maxAdvance": "Rent in advance cap (2 wks)",
-    "auditCompliant": "Quoted move-in (${total}) is within the NZ legal limit.",
-    "auditOverBoth": "Over cap: Bond +${bond} ({bw} wks) & Advance +${adv} ({aw} wks).",
-    "auditOverBond": "Bond over 4-wk cap by +${bond} ({bw} wks asked).",
-    "auditOverBondPet": "Bond over 6-wk cap by +${bond} ({bw} wks asked).",
-    "auditOverAdvance": "Rent in advance over 2-wk cap by +${adv} ({aw} wks asked).",
+    "auditCompliant": "Quoted move-in ({total}) is within the NZ legal limit.",
+    "auditOverBoth": "Over cap: Bond +{bond} ({bw} wks) & Advance +{adv} ({aw} wks).",
+    "auditOverBond": "Bond over 4-wk cap by +{bond} ({bw} wks asked).",
+    "auditOverBondPet": "Bond over 6-wk cap by +{bond} ({bw} wks asked).",
+    "auditOverAdvance": "Rent in advance over 2-wk cap by +{adv} ({aw} wks asked).",
     "weeklyRentLabel": "Weekly rent (NZD)",
     "petBondLabel": "Pet bond rule (from 1 Dec 2025)",
     "petBondNo": "No pet bond (4 wks max)",
@@ -60,9 +60,9 @@ const messages = {
     "tenancyTypeLabel": "Tenancy type",
     "tenancyStandard": "Standard (60 days)",
     "tenancyBoarding": "Boarding house (28 days)",
-    "rentDeltaRise": "+${delta}/wk (+{pct}%) · Max top-up +${topup}",
+    "rentDeltaRise": "+{delta}/wk (+{pct}%) · Max top-up +{topup}",
     "rentDeltaSame": "No rent change · $0 bond top-up",
-    "rentDeltaDrop": "−${delta}/wk rent reduction · No top-up",
+    "rentDeltaDrop": "−{delta}/wk rent reduction · No top-up",
     "copySummary": "Copy summary",
     "reset": "Reset",
     "copied": "Summary copied to clipboard.",
@@ -105,8 +105,8 @@ const messages = {
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
-    "summaryBondTemplate": "NZ Rental Bond & Move-In Check (RTA)\nWeekly rent: ${rent}/wk ({pet})\nLegal max: ${maxBond} bond + ${maxAdv} advance = ${maxTotal}\nQuoted: ${askedBond} bond + ${askedAdv} advance = ${askedTotal}\nStatus: {status}",
-    "summaryIncreaseTemplate": "NZ Rent Increase Notice Check (RTA)\nType: {tenancy} · Delivery: {service}\nLast increase / start: {lastDate} -> 12-mo earliest: {m12Date}\nNotice sent: {sentDate} -> Served: {servedDate} -> +{days}d earliest: {noticeDate}\nEarliest legal effective date: {earliest}\nProposed date: {proposed} ({status})\nRent: ${oldRent} -> ${newRent}/wk (Max bond top-up: +${topup})"
+    "summaryBondTemplate": "NZ Rental Bond & Move-In Check (RTA)\nWeekly rent: {rent}/wk ({pet})\nLegal max: {maxBond} bond + {maxAdv} advance = {maxTotal}\nQuoted: {askedBond} bond + {askedAdv} advance = {askedTotal}\nStatus: {status}",
+    "summaryIncreaseTemplate": "NZ Rent Increase Notice Check (RTA)\nType: {tenancy} · Delivery: {service}\nLast increase / start: {lastDate} -> 12-mo earliest: {m12Date}\nNotice sent: {sentDate} -> Served: {servedDate} -> +{days}d earliest: {noticeDate}\nEarliest legal effective date: {earliest}\nProposed date: {proposed} ({status})\nRent: {oldRent} -> {newRent}/wk (Max bond top-up: +{topup})"
   }
 };
 

@@ -211,21 +211,21 @@ function renderBond(t, bondRes) {
   pill.textContent = bondRes.compliant ? t.statusCompliant : t.statusOverCap;
 
   if (bondRes.compliant) {
-    el('bondAuditMsg').textContent = t.auditCompliant.replace('{total}', formatPlainNum(bondRes.totalAsked));
+    el('bondAuditMsg').textContent = t.auditCompliant.replace('{total}', formatNZD(bondRes.totalAsked));
   } else if (bondRes.bondOver && bondRes.advanceOver) {
     el('bondAuditMsg').textContent = t.auditOverBoth
-      .replace('{bond}', formatPlainNum(bondRes.bondExcess))
+      .replace('{bond}', formatNZD(bondRes.bondExcess))
       .replace('{bw}', bondRes.bondWeeksEq.toFixed(1))
-      .replace('{adv}', formatPlainNum(bondRes.advanceExcess))
+      .replace('{adv}', formatNZD(bondRes.advanceExcess))
       .replace('{aw}', bondRes.advanceWeeksEq.toFixed(1));
   } else if (bondRes.bondOver) {
     const tpl = state.hasPetBond ? t.auditOverBondPet : t.auditOverBond;
     el('bondAuditMsg').textContent = tpl
-      .replace('{bond}', formatPlainNum(bondRes.bondExcess))
+      .replace('{bond}', formatNZD(bondRes.bondExcess))
       .replace('{bw}', bondRes.bondWeeksEq.toFixed(1));
   } else {
     el('bondAuditMsg').textContent = t.auditOverAdvance
-      .replace('{adv}', formatPlainNum(bondRes.advanceExcess))
+      .replace('{adv}', formatNZD(bondRes.advanceExcess))
       .replace('{aw}', bondRes.advanceWeeksEq.toFixed(1));
   }
 
@@ -290,13 +290,13 @@ function renderIncrease(t, incRes) {
 
   if (incRes.rentDelta > 0) {
     el('rentDeltaText').textContent = t.rentDeltaRise
-      .replace('{delta}', formatPlainNum(incRes.rentDelta))
+      .replace('{delta}', formatNZD(incRes.rentDelta))
       .replace('{pct}', incRes.increasePct.toFixed(1))
-      .replace('{topup}', formatPlainNum(incRes.maxTotalTopUp));
+      .replace('{topup}', formatNZD(incRes.maxTotalTopUp));
   } else if (incRes.rentDelta === 0) {
     el('rentDeltaText').textContent = t.rentDeltaSame;
   } else {
-    el('rentDeltaText').textContent = t.rentDeltaDrop.replace('{delta}', formatPlainNum(Math.abs(incRes.rentDelta)));
+    el('rentDeltaText').textContent = t.rentDeltaDrop.replace('{delta}', formatNZD(Math.abs(incRes.rentDelta)));
   }
 }
 
@@ -398,14 +398,14 @@ el('copySummary').onclick = async () => {
   if (state.mode === 'bond') {
     const r = evaluateMoveIn(state, ANCHOR_TODAY);
     text = t.summaryBondTemplate
-      .replace('{rent}', formatPlainNum(state.weeklyRent))
+      .replace('{rent}', formatNZD(state.weeklyRent))
       .replace('{pet}', state.hasPetBond ? t.petBondYes : t.petBondNo)
-      .replace('{maxBond}', formatPlainNum(r.maxTotalBond))
-      .replace('{maxAdv}', formatPlainNum(r.maxAdvance))
-      .replace('{maxTotal}', formatPlainNum(r.maxTotalUpfront))
-      .replace('{askedBond}', formatPlainNum(r.askedBond))
-      .replace('{askedAdv}', formatPlainNum(r.askedAdvance))
-      .replace('{askedTotal}', formatPlainNum(r.totalAsked))
+      .replace('{maxBond}', formatNZD(r.maxTotalBond))
+      .replace('{maxAdv}', formatNZD(r.maxAdvance))
+      .replace('{maxTotal}', formatNZD(r.maxTotalUpfront))
+      .replace('{askedBond}', formatNZD(r.askedBond))
+      .replace('{askedAdv}', formatNZD(r.askedAdvance))
+      .replace('{askedTotal}', formatNZD(r.totalAsked))
       .replace('{status}', r.compliant ? t.statusCompliant : t.statusOverCap);
   } else {
     const r = evaluateRentIncrease(state, ANCHOR_TODAY);
@@ -422,9 +422,9 @@ el('copySummary').onclick = async () => {
       .replace('{earliest}', r.earliestLegalDate)
       .replace('{proposed}', r.proposedDate)
       .replace('{status}', r.proposedValid ? t.statusValid : t.statusTooEarly)
-      .replace('{oldRent}', formatPlainNum(state.weeklyRent))
-      .replace('{newRent}', formatPlainNum(state.newWeeklyRent))
-      .replace('{topup}', formatPlainNum(r.maxTotalTopUp));
+      .replace('{oldRent}', formatNZD(state.weeklyRent))
+      .replace('{newRent}', formatNZD(state.newWeeklyRent))
+      .replace('{topup}', formatNZD(r.maxTotalTopUp));
   }
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
