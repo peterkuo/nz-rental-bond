@@ -1,22 +1,29 @@
 {
-  "name": "NZ Rental Bond & Increase",
-  "short_name": "NZ Bond",
-  "lang": "en",
-  "start_url": "./",
+  "name": "NZ Rental Bond & Pet Bond Cap (2026)",
+  "short_name": "NZ Rental Bond 2026",
+  "description": "Check 2026 New Zealand Residential Tenancies Act bond caps offline: 4-week general bond, 2-week pet bond (disability assist dog $0 exemption), 2-week rent in advance cap, unlawful excess audit, and 23 working days lodgement deadline.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#0f766e",
   "icons": [
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "./icons/app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

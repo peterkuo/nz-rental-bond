@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="NZ">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="NZ Rental Bond &amp; Increase — check New Zealand Residential Tenancies Act 4-week bond + 2-week rent advance caps, pet bond rules, 12-month rent increase limits, and 60-day notice dates offline.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Check 2026 New Zealand Residential Tenancies Act bond caps offline: 4-week general bond, 2-week pet bond (disability assist dog $0 exemption), 2-week rent in advance cap, unlawful excess audit, and 23 working days lodgement deadline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NZ Rental Bond &amp; Increase">
-  <meta property="og:description" content="Check NZ Residential Tenancies Act 4-week bond + 2-week advance caps, 12-month rule, and 60-day written notice dates offline.">
-  <title>NZ Rental Bond &amp; Increase</title>
+  <meta property="og:title" content="NZ Rental Bond &amp; Pet Bond Cap (2026)">
+  <meta property="og:description" content="Offline 2026 NZ Tenancy Services calculator: 4-week general bond, 2-week pet bond, disability assist dog $0 exemption, 2-week rent in advance cap, and 23 working days lodgement.">
+  <title>NZ Rental Bond &amp; Pet Bond Cap (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
@@ -25,258 +29,193 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle" data-text="appTitle">NZ Rental Bond &amp; Increase</strong>
-          <span class="region-badge" data-text="regionBadge">NZ Only</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M6 17.5V10l6-4.5 6 4.5v7.5M9.5 17.5v-4.5h5v4.5" fill="none"></path>
+          </svg>
+          <strong data-text="appName">NZ Rental Bond &amp; Pet Bond 2026</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">4-Wk Bond · 2-Wk Pet Bond (Assist Dog $0) · 2-Wk Advance · 23 Working Days</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help &amp; NZ Rules" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="nz-rental-bond-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
       </div>
     </header>
 
-    <div class="mode-switch" role="tablist" aria-label="Calculator mode">
-      <button id="tabBond" type="button" class="mode-tab" role="tab" data-mode="bond" data-text="modeBond" aria-selected="true">Bond &amp; Move-In</button>
-      <button id="tabIncrease" type="button" class="mode-tab" role="tab" data-mode="increase" data-text="modeIncrease" aria-selected="false">Rent Increase</button>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">NZ Residential Tenancies Act 2026 (4-Wk General Bond · 2-Wk Pet Bond · Disability Assist Dog $0 Exempt · 23 Working Days Lodgement)</span>
     </div>
 
-    <section id="bondPanel" class="panel" aria-labelledby="tabBond">
-      <section class="card hero-card" aria-live="polite">
-        <div class="hero-head">
-          <span class="label" data-text="bondHeroLabel">Max legal upfront move-in total</span>
-          <span id="bondStatusPill" class="status-pill" data-status="safe">Within legal cap</span>
-        </div>
-        <div class="hero-metric">
-          <output id="maxTotalValue" dir="ltr">$3,900</output>
-          <span id="bondHeroSub" class="sub-metric" data-text="bondHeroSubBase">Up to 4 wks bond + 2 wks rent in advance</span>
-        </div>
-        <div class="breakdown-grid three-col">
-          <div class="bd-cell">
-            <span data-text="maxGeneralBond">General bond cap (4 wks)</span>
-            <strong id="maxGeneralBondVal" class="num" dir="ltr">$2,600</strong>
-          </div>
-          <div class="bd-cell" id="petBondCell" hidden>
-            <span data-text="maxPetBond">Pet bond cap (2 wks)</span>
-            <strong id="maxPetBondVal" class="num" dir="ltr">$1,300</strong>
-          </div>
-          <div class="bd-cell">
-            <span data-text="maxAdvance">Rent in advance cap (2 wks)</span>
-            <strong id="maxAdvanceVal" class="num" dir="ltr">$1,300</strong>
-          </div>
-        </div>
-        <div class="hero-foot" id="bondAuditBanner">
-          <span id="bondAuditMsg"></span>
-        </div>
-      </section>
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
 
-      <section class="card controls-card">
-        <div class="field">
-          <label for="weeklyRent" class="label" data-text="weeklyRentLabel">Weekly rent (NZD)</label>
-          <div class="stepper">
-            <button id="rentDown" type="button" aria-label="-25">−25</button>
-            <input id="weeklyRent" type="number" inputmode="decimal" min="50" max="20000" step="10" value="650">
-            <button id="rentUp" type="button" aria-label="+25">+25</button>
-          </div>
-        </div>
+    <section class="mobile-summary-strip" aria-label="NZ Rental Bond Summary">
+      <div class="ms-item"><span data-text="msMaxBond">Max Bond</span><strong id="msMaxBondVal">NZ$2,400.00</strong></div>
+      <div class="ms-item"><span data-text="msExcess">Bond Excess</span><strong id="msExcessVal">NZ$0.00</strong></div>
+      <div class="ms-item"><span data-text="msUpfront">Max Upfront</span><strong id="msUpfrontVal">NZ$3,600.00</strong></div>
+    </section>
 
-        <div class="field">
-          <span class="label" data-text="petBondLabel">Pet bond rule (from 1 Dec 2025)</span>
-          <div class="pill-toggle" role="group">
-            <button type="button" class="seg-btn" data-pet="0" data-text="petBondNo">No pet bond (4 wks max)</button>
-            <button type="button" class="seg-btn" data-pet="1" data-text="petBondYes">Pet approved (+2 wks max)</button>
-          </div>
-        </div>
-
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
         <div class="section-head">
-          <span class="label" data-text="auditHeading">Audit landlord quote (NZD)</span>
-          <button id="matchMaxBtn" type="button" class="btn-chip" data-text="matchMax">Match legal max</button>
+          <h1 id="inputsHeading" data-text="inputsHeading">Tenancy Rent, Pet &amp; Bond Quote (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
         </div>
 
-        <div class="num-grid">
-          <div class="field">
-            <label for="askedBond" class="label" data-text="askedBondLabel">Bond asked</label>
-            <div class="stepper">
-              <button id="bondDown" type="button" aria-label="-100">−100</button>
-              <input id="askedBond" type="number" inputmode="decimal" min="0" max="100000" step="50" value="2600">
-              <button id="bondUp" type="button" aria-label="+100">+100</button>
-            </div>
-            <small id="askedBondWeeks" class="muted num"></small>
-          </div>
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="std600" data-text="presetStd600">$600 Standard</button>
+          <button type="button" class="chip" data-preset="pet600" data-text="presetPet600">$600 + Pet</button>
+          <button type="button" class="chip" data-preset="assistDog600" data-text="presetAssist600">Assist Dog ($0)</button>
+          <button type="button" class="chip" data-preset="overcap750" data-text="presetOvercap750">$750 Over Cap</button>
+        </div>
 
+        <div class="fields-grid">
           <div class="field">
-            <label for="askedAdvance" class="label" data-text="askedAdvanceLabel">Rent in advance asked</label>
-            <div class="stepper">
-              <button id="advDown" type="button" aria-label="-100">−100</button>
-              <input id="askedAdvance" type="number" inputmode="decimal" min="0" max="100000" step="50" value="1300">
-              <button id="advUp" type="button" aria-label="+100">+100</button>
-            </div>
-            <small id="askedAdvWeeks" class="muted num"></small>
+            <label for="weeklyRentNzd" data-text="lblWeeklyRent">Weekly Rent (NZD)</label>
+            <input id="weeklyRentNzd" name="weeklyRentNzd" type="text" inputmode="decimal" autocomplete="off" value="600.00">
+            <small class="hint" data-text="hintWeeklyRent">Contractual weekly rent (NZ$1.00–50,000.00, ungrouped). Sets 4-wk bond &amp; 2-wk advance caps.</small>
+          </div>
+          <div class="field">
+            <label for="proposedBondNzd" data-text="lblProposedBond">Proposed Bond Asked (NZD)</label>
+            <input id="proposedBondNzd" name="proposedBondNzd" type="text" inputmode="decimal" autocomplete="off" value="2400.00">
+            <small class="hint" data-text="hintProposedBond">Total bond requested by landlord (general + pet) to audit against statutory cap.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="hasConsentedPet" data-text="lblHasPet">Consented Pet (s 18A RTA)</label>
+            <select id="hasConsentedPet" name="hasConsentedPet">
+              <option value="no" data-text="petNo" selected>No pet</option>
+              <option value="yes" data-text="petYes">Consented pet (+2 wks)</option>
+            </select>
+            <small class="hint" data-text="hintHasPet">Landlord-consented pets may incur up to 2 extra weeks' rent as pet bond (unless exempt).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="isDisabilityAssistDog" data-text="lblAssistDog">Disability Assist Dog?</label>
+            <select id="isDisabilityAssistDog" name="isDisabilityAssistDog">
+              <option value="no" data-text="assistNo" selected>No (standard pet)</option>
+              <option value="yes" data-text="assistYes">Yes — Assist dog ($0)</option>
+            </select>
+            <small class="hint" data-text="hintAssistDog">Certified disability assist dogs are statutorily exempt from pet bond ($0 pet bond).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="proposedAdvanceNzd" data-text="lblProposedAdvance">Rent in Advance Asked (NZD)</label>
+            <input id="proposedAdvanceNzd" name="proposedAdvanceNzd" type="text" inputmode="decimal" autocomplete="off" value="1200.00">
+            <small class="hint" data-text="hintProposedAdvance">Upfront rent in advance requested (s 23 RTA statutory maximum is 2 weeks' rent).</small>
+          </div>
+        </div>
+
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
           </div>
         </div>
       </section>
-    </section>
 
-    <section id="increasePanel" class="panel" aria-labelledby="tabIncrease" hidden>
-      <section class="card hero-card" aria-live="polite">
-        <div class="hero-head">
-          <span class="label" data-text="incHeroLabel">Earliest legal effective date</span>
-          <span id="incStatusPill" class="status-pill" data-status="safe">Date compliant</span>
-        </div>
-        <div class="hero-metric">
-          <output id="earliestDateValue" dir="ltr">—</output>
-          <span id="incDrivenBy" class="sub-metric"></span>
-        </div>
-        <div class="breakdown-grid">
-          <div class="bd-cell">
-            <span data-text="servedDateLabel">Deemed served</span>
-            <strong id="servedDateVal" class="num" dir="ltr">—</strong>
-          </div>
-          <div class="bd-cell">
-            <span id="noticeRuleLabel" data-text="noticeRuleLabel">Notice rule (+60d)</span>
-            <strong id="noticeEarliestVal" class="num" dir="ltr">—</strong>
-          </div>
-          <div class="bd-cell">
-            <span data-text="twelveMonthLabel">12-month rule</span>
-            <strong id="twelveMonthVal" class="num" dir="ltr">—</strong>
-          </div>
-          <div class="bd-cell">
-            <span data-text="bondTopUpLabel">Max bond top-up</span>
-            <strong id="bondTopUpVal" class="num accent-text" dir="ltr">$0</strong>
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">NZ Statutory Bond Cap &amp; Compliance Audit</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
           </div>
         </div>
-        <div class="hero-foot" id="incAuditBanner">
-          <span id="incAuditMsg"></span>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiMaxBond">Max Total Legal Bond</span>
+            <strong id="kpiMaxBondVal" class="kpi-value">NZ$2,400.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiExcess">Unlawful Bond Excess</span>
+            <strong id="kpiExcessVal" class="kpi-value">NZ$0.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiMaxUpfront">Max Upfront Move-In</span>
+            <strong id="kpiMaxUpfrontVal" class="kpi-value">NZ$3,600.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiLodgement">Bond Lodgement Limit</span>
+            <strong id="kpiLodgementVal" class="kpi-value">23 working days</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Itemized 2026 NZ RTA Cap Breakdown</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowGeneralBond">General Bond Cap (4 weeks, s 18)</dt><dd id="rowGeneralBondVal">—</dd></div>
+            <div><dt data-text="rowPetBond">Pet Bond Cap (2 weeks, s 18A)</dt><dd id="rowPetBondVal">—</dd></div>
+            <div><dt data-text="rowTotalBond">Maximum Legal Total Bond</dt><dd id="rowTotalBondVal">—</dd></div>
+            <div><dt data-text="rowProposedBond">Proposed Bond Asked (Weeks Eq.)</dt><dd id="rowProposedBondVal">—</dd></div>
+            <div><dt data-text="rowBondExcess">Unlawful Bond Excess</dt><dd id="rowBondExcessVal">—</dd></div>
+            <div><dt data-text="rowMaxAdvance">Rent in Advance Cap (2 weeks, s 23)</dt><dd id="rowMaxAdvanceVal">—</dd></div>
+            <div><dt data-text="rowAdvanceExcess">Unlawful Advance Excess</dt><dd id="rowAdvanceExcessVal">—</dd></div>
+            <div><dt data-text="rowMaxUpfront">Max Legal Upfront Move-In Total</dt><dd id="rowMaxUpfrontVal">—</dd></div>
+            <div><dt data-text="rowProposedUpfront">Total Proposed Upfront Quote</dt><dd id="rowProposedUpfrontVal">—</dd></div>
+            <div><dt data-text="rowTotalExcess">Total Unlawful Overcharge</dt><dd id="rowTotalExcessVal">—</dd></div>
+            <div><dt data-text="rowLodgement">Mandatory Lodgement Deadline (s 19)</dt><dd id="rowLodgementVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard blocked — select and copy the text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
         </div>
       </section>
+    </div>
 
-      <section class="card controls-card">
-        <div class="num-grid">
-          <div class="field">
-            <label for="lastIncreaseDate" class="label" data-text="lastIncreaseLabel">Last increase or tenancy start</label>
-            <input id="lastIncreaseDate" type="date" class="date-input">
-          </div>
-          <div class="field">
-            <label for="noticeSentDate" class="label" data-text="noticeSentLabel">Notice sent / delivered date</label>
-            <input id="noticeSentDate" type="date" class="date-input">
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="label" data-text="serviceMethodLabel">Delivery method (service time)</span>
-          <div class="svc-grid" role="group">
-            <button type="button" class="seg-btn" data-service="instant" data-text="svcInstant">In person / Email ≤5pm</button>
-            <button type="button" class="seg-btn" data-service="emailAfter5" data-text="svcEmailAfter5">Email &gt;5pm (+1d)</button>
-            <button type="button" class="seg-btn" data-service="letterbox" data-text="svcLetterbox">Letterbox / Door (+2d)</button>
-            <button type="button" class="seg-btn" data-service="post" data-text="svcPost">NZ Post (+4d)</button>
-          </div>
-        </div>
-
-        <div class="num-grid">
-          <div class="field">
-            <label for="proposedDate" class="label" data-text="proposedDateLabel">Proposed effective date</label>
-            <input id="proposedDate" type="date" class="date-input">
-          </div>
-
-          <div class="field">
-            <label for="newWeeklyRent" class="label" data-text="newWeeklyRentLabel">Proposed new weekly rent (NZD)</label>
-            <div class="stepper">
-              <button id="newRentDown" type="button" aria-label="-10">−10</button>
-              <input id="newWeeklyRent" type="number" inputmode="decimal" min="50" max="20000" step="10" value="690">
-              <button id="newRentUp" type="button" aria-label="+10">+10</button>
-            </div>
-            <small id="rentDeltaText" class="muted num"></small>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="label" data-text="tenancyTypeLabel">Tenancy type</span>
-          <div class="pill-toggle" role="group">
-            <button type="button" class="seg-btn" data-tenancy="standard" data-text="tenancyStandard">Standard (60 days)</button>
-            <button type="button" class="seg-btn" data-tenancy="boarding" data-text="tenancyBoarding">Boarding house (28 days)</button>
-          </div>
-        </div>
-      </section>
-    </section>
-
-    <section class="card footer-bar">
-      <div class="action-row">
-        <button id="copySummary" type="button" class="btn-secondary">
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span data-text="copySummary">Copy summary</span>
-        </button>
-        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
-      </div>
-      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Legal Basis (2026) &amp; Scope Limits</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.tenancy.govt.nz/rent-bond-and-bills/bond/charging-a-bond/" target="_blank" rel="noopener noreferrer">Tenancy Services (MBIE NZ) — Charging a Bond (Max 4 Weeks &amp; 23 Working Days Lodgement)</a></li>
+        <li><a href="https://www.tenancy.govt.nz/rent-bond-and-bills/bond/pet-bonds/" target="_blank" rel="noopener noreferrer">Tenancy Services (MBIE NZ) — Pet Bonds (Max 2 Weeks &amp; Disability Assist Dog Exemption)</a></li>
+        <li><a href="https://www.tenancy.govt.nz/rent-bond-and-bills/rent/charging-rent/" target="_blank" rel="noopener noreferrer">Tenancy Services (MBIE NZ) — Charging Rent (Max 2 Weeks Rent in Advance, s 23 RTA)</a></li>
+      </ul>
     </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; NZ Rules</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <button id="share" type="button" data-text="share">Share</button>
-
-    <section class="help-section">
-      <h3 data-text="rulesHeading">NZ Tenancy Law Sources (2025–2026)</h3>
-      <ul class="rules-list">
-        <li data-text="rulesList1"></li>
-        <li data-text="rulesList2"></li>
-        <li data-text="rulesList3"></li>
-        <li data-text="rulesList4"></li>
-      </ul>
-    </section>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>nz-rental-bond-2026</code> · <span id="activeVersion">v003</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="nz-rental-bond.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatic online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check for updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-rental-bond&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

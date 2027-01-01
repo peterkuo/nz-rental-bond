@@ -1,0 +1,68 @@
+{
+  "slug": "nz-rental-bond",
+  "region": "NZ",
+  "modelFamily": "M12",
+  "defaultLang": "en",
+  "themeColor": "#0f766e",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "NZ Rental Bond & Pet Bond Cap (2026)",
+  "displayNameZh": "紐西蘭租屋押金與寵物押金上限（2026）",
+  "shortName": "NZ Rental Bond 2026",
+  "descriptionEn": "Check 2026 New Zealand Residential Tenancies Act bond caps offline: 4-week general bond, 2-week pet bond (disability assist dog $0 exemption), 2-week rent in advance cap, unlawful excess audit, and 23 working days lodgement deadline.",
+  "langs": ["en", "zh-TW"],
+  "presets": {
+    "std600": {
+      "weeklyRentNzd": "600.00",
+      "hasConsentedPet": "no",
+      "isDisabilityAssistDog": "no",
+      "proposedBondNzd": "2400.00",
+      "proposedAdvanceNzd": "1200.00"
+    },
+    "pet600": {
+      "weeklyRentNzd": "600.00",
+      "hasConsentedPet": "yes",
+      "isDisabilityAssistDog": "no",
+      "proposedBondNzd": "3600.00",
+      "proposedAdvanceNzd": "1200.00"
+    },
+    "assistDog600": {
+      "weeklyRentNzd": "600.00",
+      "hasConsentedPet": "yes",
+      "isDisabilityAssistDog": "yes",
+      "proposedBondNzd": "2400.00",
+      "proposedAdvanceNzd": "1200.00"
+    },
+    "overcap750": {
+      "weeklyRentNzd": "750.00",
+      "hasConsentedPet": "no",
+      "isDisabilityAssistDog": "no",
+      "proposedBondNzd": "3500.00",
+      "proposedAdvanceNzd": "1500.00"
+    }
+  },
+  "directoryNames": {
+    "en": "NZ Rental Bond & Increase",
+    "zh-TW": "紐西蘭租屋押金與漲租核對",
+    "zh-CN": "新西兰租房押金与涨租核对",
+    "ja": "NZ 家賃ボンド・値上げ確認",
+    "ko": "뉴질랜드 보증금·임대료 인상 계산기",
+    "es": "Fianza y subida de alquiler (NZ)",
+    "pt": "Caução e reajuste de aluguel (NZ)",
+    "fr": "Caution et hausse de loyer (NZ)",
+    "de": "Mietkaution & Erhöhung (NZ)",
+    "it": "Cauzione e aumento affitto (NZ)",
+    "ru": "Залог и рост аренды (NZ)",
+    "tr": "Kira depozito ve artış (NZ)",
+    "ar": "تأمين وزيادة الإيجار (NZ)",
+    "hi": "NZ किराया बॉन्ड और वृद्धि जांच",
+    "bn": "NZ ভাড়া বন্ড ও বৃদ্ধি যাচাই",
+    "id": "Uang Jaminan & Kenaikan Sewa (NZ)",
+    "vi": "Kiểm tra cọc & tăng giá thuê (NZ)",
+    "th": "ตรวจมัดจำและขึ้นค่าเช่า (NZ)"
+  },
+  "lawScopeZh": "紐西蘭住宅租賃法（RTA 1986 及 2025/2026 寵物押金修正案）4 週一般押金上限、2 週寵物押金上限（身心障礙輔助犬 $0 豁免）、2 週預付租金上限、違法超收查核與 23 個工作日法定繳存期限之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "紐西蘭 2026 租屋押金上限、寵物押金與輔助犬豁免、預付租金核對、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（最高押金上限、違法超收金額、最高入住總額）與完整明細",
+  "phoneReasonZh": "行動裝置快速查核紐西蘭 2026 押金 4 週＋寵物 2 週上限、輔助犬豁免與 23 工作日繳存期限",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 MBIE Tenancy Services 押金上限、違法超收明細與 A4 列印存檔"
+}

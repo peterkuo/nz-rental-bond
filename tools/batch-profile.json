@@ -1,0 +1,64 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NZ-RTA-RENT: Strict positive weekly rent parser (NZ$1.00..NZ$50,000.00, 2 decimal places / cents, ungrouped, unsigned)",
+      "regional": true
+    },
+    "weeklyRentField": {
+      "kind": "field",
+      "basis": "Weekly contractual rent in NZD (1.00..50000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "hasConsentedPetField": {
+      "kind": "field",
+      "basis": "Consented pet enum (no / yes)",
+      "regional": true
+    },
+    "isDisabilityAssistDogField": {
+      "kind": "field",
+      "basis": "Disability assist dog enum (no / yes)",
+      "regional": true
+    },
+    "proposedBondField": {
+      "kind": "field",
+      "basis": "Proposed bond in NZD (0.00..500000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "proposedAdvanceField": {
+      "kind": "field",
+      "basis": "Proposed rent in advance in NZD (0.00..500000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "generalBond4WeekCap": {
+      "kind": "boundary",
+      "basis": "s 18 RTA 4-week general bond cap on NZ$600/wk: <= NZ$2,400.00 is compliant (true); NZ$2,400.01 is unlawful (false)",
+      "regional": true
+    },
+    "rentAdvance2WeekCap": {
+      "kind": "boundary",
+      "basis": "s 23 RTA 2-week rent in advance cap on NZ$600/wk: <= NZ$1,200.00 is compliant (true); NZ$1,200.01 is unlawful (false)",
+      "regional": true
+    }
+  }
+}

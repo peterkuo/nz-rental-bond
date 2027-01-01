@@ -1,0 +1,233 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": null,
+    "grouped": [
+      "1,200.00",
+      null
+    ],
+    "min": "100",
+    "max": "5000000",
+    "extra": [
+      [
+        "600",
+        60000
+      ],
+      [
+        "600.00",
+        60000
+      ],
+      [
+        "750.50",
+        75050
+      ],
+      [
+        "1234.56",
+        123456
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "600.123",
+        null
+      ]
+    ],
+    "basis": "NZ-RTA-RENT: Strict positive weekly rent parser (NZ$1.00..NZ$50,000.00, 2 decimal places / cents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "weeklyRentField": {
+      "field": "weeklyRentNzd",
+      "outputId": "maxGeneralBondNzd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "600.00",
+        240000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "50000.01",
+          null
+        ],
+        [
+          "1,000.00",
+          null
+        ],
+        [
+          "600.123",
+          null
+        ]
+      ],
+      "basis": "Weekly contractual rent in NZD (1.00..50000.00, ungrouped, <=2dp)"
+    },
+    "hasConsentedPetField": {
+      "field": "hasConsentedPet",
+      "outputId": "maxPetBondNzd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "yes",
+        120000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "true",
+          null
+        ],
+        [
+          "pet",
+          null
+        ]
+      ],
+      "basis": "Consented pet enum (no / yes)"
+    },
+    "isDisabilityAssistDogField": {
+      "field": "isDisabilityAssistDog",
+      "outputId": "petBondExemptAssistDog",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "yes",
+        false
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "true",
+          null
+        ],
+        [
+          "guide",
+          null
+        ]
+      ],
+      "basis": "Disability assist dog enum (no / yes)"
+    },
+    "proposedBondField": {
+      "field": "proposedBondNzd",
+      "outputId": "unlawfulExcessNzd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "3000.00",
+        60000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ],
+        [
+          "2,400.00",
+          null
+        ],
+        [
+          "2400.123",
+          null
+        ]
+      ],
+      "basis": "Proposed bond in NZD (0.00..500000.00, ungrouped, <=2dp)"
+    },
+    "proposedAdvanceField": {
+      "field": "proposedAdvanceNzd",
+      "outputId": "advanceExcessNzd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "1800.00",
+        60000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ],
+        [
+          "1,200.00",
+          null
+        ],
+        [
+          "1200.123",
+          null
+        ]
+      ],
+      "basis": "Proposed rent in advance in NZD (0.00..500000.00, ungrouped, <=2dp)"
+    }
+  },
+  "boundaries": {
+    "generalBond4WeekCap": {
+      "field": "proposedBondNzd",
+      "outputId": "bondCompliant",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "2399.99",
+        true
+      ],
+      "at": [
+        "2400.00",
+        true
+      ],
+      "after": [
+        "2400.01",
+        false
+      ],
+      "basis": "s 18 RTA 4-week general bond cap on NZ$600/wk: <= NZ$2,400.00 is compliant (true); NZ$2,400.01 is unlawful (false)"
+    },
+    "rentAdvance2WeekCap": {
+      "field": "proposedAdvanceNzd",
+      "outputId": "advanceCompliant",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "1199.99",
+        true
+      ],
+      "at": [
+        "1200.00",
+        true
+      ],
+      "after": [
+        "1200.01",
+        false
+      ],
+      "basis": "s 23 RTA 2-week rent in advance cap on NZ$600/wk: <= NZ$1,200.00 is compliant (true); NZ$1,200.01 is unlawful (false)"
+    }
+  }
+}
